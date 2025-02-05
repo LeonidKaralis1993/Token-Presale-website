@@ -702,18 +702,6 @@ const MainPage = () => {
       flag: "pl.svg",
       flag_eu: "eu.svg",
     },
-    {
-      name: "Judy",
-      role: "Sr. Frontend Engineer",
-      photo: "judy.jpg",
-      flag: "uk.svg",
-    },
-    {
-      name: "Pah",
-      role: "Blockchain Developer",
-      photo: "pah.jpg",
-      flag: "ng.svg",
-    },
   ];
 
   const AccordianGroupItems = [
@@ -1717,7 +1705,7 @@ const MainPage = () => {
             </span>
           </div>
           {/* Members Section */}
-          <div className="flex flex-col md:grid md:grid-cols-5 gap-10 items-center w-[83%] justify-between mx-auto mt-8">
+          <div className="flex flex-col md:grid md:grid-cols-3 gap-10 items-center w-[83%] justify-between mx-auto mt-8">
             {members.map((member, index) => (
               <div
                 key={index}
