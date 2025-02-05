@@ -974,7 +974,7 @@ const MainPage = () => {
                 <div className="relative [clip-path:polygon(0%_0.8em,_0.8em_0%,_100%_0%,_100%_calc(100%_-_0.8em),_calc(100%_-_0.8em)_100%,_0_100%)] h-[40px] bg-gradient transition-all ease-in-out duration-300 hover:scale-105">
                   <div className="absolute [clip-path:polygon(0%_0.8em,_0.8em_0%,_100%_0%,_100%_calc(100%_-_0.8em),_calc(100%_-_0.8em)_100%,_0_100%)] bg-white inset-[3px]">
                     <a
-                      href="https://drive.google.com/file/d/1CTZyYDx6UcRp1TnoaogJLz8409_Z3scK/view?usp=drive_link"
+                      href="https://drive.google.com/file/d/1vC6Vz_PAB2pnPR48ADuHKXD8IAjs6haI/view?usp=sharing"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="absolute flex items-center justify-center [clip-path:polygon(0%_0.8em,_0.8em_0%,_100%_0%,_100%_calc(100%_-_0.8em),_calc(100%_-_0.8em)_100%,_0_100%)] bg-gradient inset-[1px] font-normal text-base text-white"
