@@ -1,6 +1,6 @@
 /**
  *Submitted for verification at BscScan.com on 2025-02-07
-*/
+ */
 
 // SPDX-License-Identifier: MIT
 pragma solidity =0.8.16;
@@ -62,14 +62,15 @@ interface IERC20 {
 
     function balanceOf(address account) external view returns (uint256);
 
-    function transfer(address recipient, uint256 amount)
-        external
-        returns (bool);
+    function transfer(
+        address recipient,
+        uint256 amount
+    ) external returns (bool);
 
-    function allowance(address owner, address spender)
-        external
-        view
-        returns (uint256);
+    function allowance(
+        address owner,
+        address spender
+    ) external view returns (uint256);
 
     function approve(address spender, uint256 amount) external returns (bool);
 
@@ -125,42 +126,31 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
         return _totalSupply;
     }
 
-    function balanceOf(address account)
-        public
-        view
-        virtual
-        override
-        returns (uint256)
-    {
+    function balanceOf(
+        address account
+    ) public view virtual override returns (uint256) {
         return _balances[account];
     }
 
-    function transfer(address recipient, uint256 amount)
-        public
-        virtual
-        override
-        returns (bool)
-    {
+    function transfer(
+        address recipient,
+        uint256 amount
+    ) public virtual override returns (bool) {
         _transfer(_msgSender(), recipient, amount);
         return true;
     }
 
-    function allowance(address owner, address spender)
-        public
-        view
-        virtual
-        override
-        returns (uint256)
-    {
+    function allowance(
+        address owner,
+        address spender
+    ) public view virtual override returns (uint256) {
         return _allowances[owner][spender];
     }
 
-    function approve(address spender, uint256 amount)
-        public
-        virtual
-        override
-        returns (bool)
-    {
+    function approve(
+        address spender,
+        uint256 amount
+    ) public virtual override returns (bool) {
         _approve(_msgSender(), spender, amount);
         return true;
     }
@@ -184,11 +174,10 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
         return true;
     }
 
-    function increaseAllowance(address spender, uint256 addedValue)
-        public
-        virtual
-        returns (bool)
-    {
+    function increaseAllowance(
+        address spender,
+        uint256 addedValue
+    ) public virtual returns (bool) {
         _approve(
             _msgSender(),
             spender,
@@ -197,11 +186,10 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
         return true;
     }
 
-    function decreaseAllowance(address spender, uint256 subtractedValue)
-        public
-        virtual
-        returns (bool)
-    {
+    function decreaseAllowance(
+        address spender,
+        uint256 subtractedValue
+    ) public virtual returns (bool) {
         uint256 currentAllowance = _allowances[_msgSender()][spender];
         require(
             currentAllowance >= subtractedValue,
@@ -277,11 +265,10 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
 }
 
 library SafeMath {
-    function tryAdd(uint256 a, uint256 b)
-        internal
-        pure
-        returns (bool, uint256)
-    {
+    function tryAdd(
+        uint256 a,
+        uint256 b
+    ) internal pure returns (bool, uint256) {
         unchecked {
             uint256 c = a + b;
             if (c < a) return (false, 0);
@@ -289,22 +276,20 @@ library SafeMath {
         }
     }
 
-    function trySub(uint256 a, uint256 b)
-        internal
-        pure
-        returns (bool, uint256)
-    {
+    function trySub(
+        uint256 a,
+        uint256 b
+    ) internal pure returns (bool, uint256) {
         unchecked {
             if (b > a) return (false, 0);
             return (true, a - b);
         }
     }
 
-    function tryMul(uint256 a, uint256 b)
-        internal
-        pure
-        returns (bool, uint256)
-    {
+    function tryMul(
+        uint256 a,
+        uint256 b
+    ) internal pure returns (bool, uint256) {
         unchecked {
             if (a == 0) return (true, 0);
             uint256 c = a * b;
@@ -313,22 +298,20 @@ library SafeMath {
         }
     }
 
-    function tryDiv(uint256 a, uint256 b)
-        internal
-        pure
-        returns (bool, uint256)
-    {
+    function tryDiv(
+        uint256 a,
+        uint256 b
+    ) internal pure returns (bool, uint256) {
         unchecked {
             if (b == 0) return (false, 0);
             return (true, a / b);
         }
     }
 
-    function tryMod(uint256 a, uint256 b)
-        internal
-        pure
-        returns (bool, uint256)
-    {
+    function tryMod(
+        uint256 a,
+        uint256 b
+    ) internal pure returns (bool, uint256) {
         unchecked {
             if (b == 0) return (false, 0);
             return (true, a % b);
@@ -401,18 +384,19 @@ interface IUniswapV2Factory {
 
     function feeToSetter() external view returns (address);
 
-    function getPair(address tokenA, address tokenB)
-        external
-        view
-        returns (address pair);
+    function getPair(
+        address tokenA,
+        address tokenB
+    ) external view returns (address pair);
 
     function allPairs(uint256) external view returns (address pair);
 
     function allPairsLength() external view returns (uint256);
 
-    function createPair(address tokenA, address tokenB)
-        external
-        returns (address pair);
+    function createPair(
+        address tokenA,
+        address tokenB
+    ) external returns (address pair);
 
     function setFeeTo(address) external;
 
@@ -437,10 +421,10 @@ interface IUniswapV2Pair {
 
     function balanceOf(address owner) external view returns (uint256);
 
-    function allowance(address owner, address spender)
-        external
-        view
-        returns (uint256);
+    function allowance(
+        address owner,
+        address spender
+    ) external view returns (uint256);
 
     function approve(address spender, uint256 value) external returns (bool);
 
@@ -491,11 +475,7 @@ interface IUniswapV2Pair {
     function getReserves()
         external
         view
-        returns (
-            uint112 reserve0,
-            uint112 reserve1,
-            uint32 blockTimestampLast
-        );
+        returns (uint112 reserve0, uint112 reserve1, uint32 blockTimestampLast);
 
     function price0CumulativeLast() external view returns (uint256);
 
@@ -533,13 +513,7 @@ interface IUniswapV2Router02 {
         uint256 amountBMin,
         address to,
         uint256 deadline
-    )
-        external
-        returns (
-            uint256 amountA,
-            uint256 amountB,
-            uint256 liquidity
-        );
+    ) external returns (uint256 amountA, uint256 amountB, uint256 liquidity);
 
     function addLiquidityETH(
         address token,
@@ -551,11 +525,7 @@ interface IUniswapV2Router02 {
     )
         external
         payable
-        returns (
-            uint256 amountToken,
-            uint256 amountETH,
-            uint256 liquidity
-        );
+        returns (uint256 amountToken, uint256 amountETH, uint256 liquidity);
 
     function swapExactTokensForTokensSupportingFeeOnTransferTokens(
         uint256 amountIn,
@@ -683,11 +653,9 @@ contract CHARLIE is ERC20, Ownable {
 
     receive() external payable {}
 
-    function updateSwapTokensAtAmount(uint256 newAmount)
-        external
-        onlyOwner
-        returns (bool)
-    {
+    function updateSwapTokensAtAmount(
+        uint256 newAmount
+    ) external onlyOwner returns (bool) {
         require(
             newAmount >= (totalSupply() * 1) / 100000,
             "Swap amount cannot be lower than 0.001% total supply."
@@ -712,21 +680,21 @@ contract CHARLIE is ERC20, Ownable {
             newMaxWalletNum >= ((totalSupply() * 10) / 1000) / 1e18,
             "Cannot set maxWallet lower than 1%"
         );
-        maxWallet = newMaxWalletNum * (10**18);
-        maxTransactionAmount = newTxnNum * (10**18);
+        maxWallet = newMaxWalletNum * (10 ** 18);
+        maxTransactionAmount = newTxnNum * (10 ** 18);
     }
 
-    function excludeFromMaxTransaction(address updAds, bool isEx)
-        public
-        onlyOwner
-    {
+    function excludeFromMaxTransaction(
+        address updAds,
+        bool isEx
+    ) public onlyOwner {
         _isExcludedMaxTransactionAmount[updAds] = isEx;
     }
 
-    function updateSellFees(uint256 _teamFee, uint256 _liquidityFee)
-        external
-        onlyOwner
-    {
+    function updateSellFees(
+        uint256 _teamFee,
+        uint256 _liquidityFee
+    ) external onlyOwner {
         sellTeamFee = _teamFee;
         sellLiquidityFee = _liquidityFee;
         sellTotalFees = sellTeamFee + sellLiquidityFee;
@@ -734,23 +702,20 @@ contract CHARLIE is ERC20, Ownable {
         require(sellTotalFees <= 5, "Must keep fees at 5% or less");
     }
 
-
-        function setTeamWallet(address _teamWallet) external onlyOwner {
+    function setTeamWallet(address _teamWallet) external onlyOwner {
         require(
             _teamWallet != address(0),
             "_communityAddress address cannot be 0"
         );
         teamWallet = payable(_teamWallet);
-     
     }
 
-           function setAirdropWallet(address _airdropWallet) external onlyOwner {
+    function setAirdropWallet(address _airdropWallet) external onlyOwner {
         require(
             _airdropWallet != address(0),
             "_communityAddress address cannot be 0"
         );
         airdropWallet = payable(_airdropWallet);
-     
     }
 
     function excludeFromFees(address account, bool excluded) public onlyOwner {
@@ -758,10 +723,10 @@ contract CHARLIE is ERC20, Ownable {
         emit ExcludeFromFees(account, excluded);
     }
 
-    function setAutomatedMarketMakerPair(address pair, bool value)
-        public
-        onlyOwner
-    {
+    function setAutomatedMarketMakerPair(
+        address pair,
+        bool value
+    ) public onlyOwner {
         require(
             pair != uniswapV2Pair,
             "The pair cannot be removed from automatedMarketMakerPairs"
