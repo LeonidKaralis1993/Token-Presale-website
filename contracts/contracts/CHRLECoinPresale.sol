@@ -186,6 +186,7 @@ contract CHRLECoinPresale {
         currentStage = _stage;
         perDollarPrice = stagePrices[_stage - 1];
     }
+    
     function updateStageSupply(
         uint256 _stage,
         uint256 _newSupply
@@ -425,6 +426,7 @@ contract CHRLECoinPresale {
 
         emit TokensRescued(_recipient, _amount);
     }
+
     function getTotalUnclaimedTokens() public view returns (uint256) {
         uint256 totalUnclaimed = 0;
 
