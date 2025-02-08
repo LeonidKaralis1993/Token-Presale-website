@@ -783,9 +783,6 @@ const MainPage = () => {
             <span className="gradient-text text-xs md:text-lg font-semibold text-center">
               {t("allTokensWillBeClaimable")}
             </span>
-            <span className="gradient-text text-xs md:text-lg font-semibold text-center">
-              {t("burn")}
-            </span>
           </div>
         </div>
 
