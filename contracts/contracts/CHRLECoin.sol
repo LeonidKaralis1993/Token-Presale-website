@@ -1,9 +1,9 @@
 /**
- *Submitted for verification at BscScan.com on 2025-02-07
+ *Submitted for verification at BscScan.com on 2025-02-08
  */
 
 // SPDX-License-Identifier: MIT
-pragma solidity =0.8.16;
+pragma solidity =0.8.25;
 pragma experimental ABIEncoderV2;
 
 abstract contract Context {
@@ -264,114 +264,6 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
     ) internal virtual {}
 }
 
-library SafeMath {
-    function tryAdd(
-        uint256 a,
-        uint256 b
-    ) internal pure returns (bool, uint256) {
-        unchecked {
-            uint256 c = a + b;
-            if (c < a) return (false, 0);
-            return (true, c);
-        }
-    }
-
-    function trySub(
-        uint256 a,
-        uint256 b
-    ) internal pure returns (bool, uint256) {
-        unchecked {
-            if (b > a) return (false, 0);
-            return (true, a - b);
-        }
-    }
-
-    function tryMul(
-        uint256 a,
-        uint256 b
-    ) internal pure returns (bool, uint256) {
-        unchecked {
-            if (a == 0) return (true, 0);
-            uint256 c = a * b;
-            if (c / a != b) return (false, 0);
-            return (true, c);
-        }
-    }
-
-    function tryDiv(
-        uint256 a,
-        uint256 b
-    ) internal pure returns (bool, uint256) {
-        unchecked {
-            if (b == 0) return (false, 0);
-            return (true, a / b);
-        }
-    }
-
-    function tryMod(
-        uint256 a,
-        uint256 b
-    ) internal pure returns (bool, uint256) {
-        unchecked {
-            if (b == 0) return (false, 0);
-            return (true, a % b);
-        }
-    }
-
-    function add(uint256 a, uint256 b) internal pure returns (uint256) {
-        return a + b;
-    }
-
-    function sub(uint256 a, uint256 b) internal pure returns (uint256) {
-        return a - b;
-    }
-
-    function mul(uint256 a, uint256 b) internal pure returns (uint256) {
-        return a * b;
-    }
-
-    function div(uint256 a, uint256 b) internal pure returns (uint256) {
-        return a / b;
-    }
-
-    function mod(uint256 a, uint256 b) internal pure returns (uint256) {
-        return a % b;
-    }
-
-    function sub(
-        uint256 a,
-        uint256 b,
-        string memory errorMessage
-    ) internal pure returns (uint256) {
-        unchecked {
-            require(b <= a, errorMessage);
-            return a - b;
-        }
-    }
-
-    function div(
-        uint256 a,
-        uint256 b,
-        string memory errorMessage
-    ) internal pure returns (uint256) {
-        unchecked {
-            require(b > 0, errorMessage);
-            return a / b;
-        }
-    }
-
-    function mod(
-        uint256 a,
-        uint256 b,
-        string memory errorMessage
-    ) internal pure returns (uint256) {
-        unchecked {
-            require(b > 0, errorMessage);
-            return a % b;
-        }
-    }
-}
-
 interface IUniswapV2Factory {
     event PairCreated(
         address indexed token0,
@@ -552,8 +444,6 @@ interface IUniswapV2Router02 {
 }
 
 contract CHARLIE is ERC20, Ownable {
-    using SafeMath for uint256;
-
     IUniswapV2Router02 public immutable uniswapV2Router;
     address public immutable uniswapV2Pair;
     address public constant deadAddress = address(0xdead);
@@ -567,7 +457,6 @@ contract CHARLIE is ERC20, Ownable {
     uint256 public swapTokensAtAmount;
     uint256 public maxWallet;
 
-    bool public tradingActive = true;
     bool public swapEnabled = true;
 
     uint256 public buyTotalFees;
@@ -592,6 +481,30 @@ contract CHARLIE is ERC20, Ownable {
     event ExcludeFromFees(address indexed account, bool isExcluded);
 
     event SetAutomatedMarketMakerPair(address indexed pair, bool indexed value);
+    event TeamWalletUpdated(
+        address indexed previousWallet,
+        address indexed newWallet
+    );
+    event AirdropWalletUpdated(
+        address indexed previousWallet,
+        address indexed newWallet
+    );
+    // New Events
+    event SwapTokensAtAmountUpdated(uint256 oldAmount, uint256 newAmount);
+    event MaxTransactionAndWalletUpdated(
+        uint256 oldTxnAmount,
+        uint256 newTxnAmount,
+        uint256 oldWalletAmount,
+        uint256 newWalletAmount
+    );
+    event SellFeesUpdated(
+        uint256 oldTeamFee,
+        uint256 newTeamFee,
+        uint256 oldLiquidityFee,
+        uint256 newLiquidityFee,
+        uint256 oldAirdropFee,
+        uint256 newAirdropFee
+    );
 
     event SwapAndLiquify(
         uint256 tokensSwapped,
@@ -654,17 +567,19 @@ contract CHARLIE is ERC20, Ownable {
     receive() external payable {}
 
     function updateSwapTokensAtAmount(
-        uint256 newAmount
+        uint256 _newSwapAmount
     ) external onlyOwner returns (bool) {
         require(
-            newAmount >= (totalSupply() * 1) / 100000,
+            _newSwapAmount >= (totalSupply() * 1) / 100000,
             "Swap amount cannot be lower than 0.001% total supply."
         );
         require(
-            newAmount <= (totalSupply() * 5) / 1000,
+            _newSwapAmount <= (totalSupply() * 5) / 1000,
             "Swap amount cannot be higher than 0.5% total supply."
         );
-        swapTokensAtAmount = newAmount;
+
+        emit SwapTokensAtAmountUpdated(swapTokensAtAmount, _newSwapAmount);
+        swapTokensAtAmount = _newSwapAmount;
         return true;
     }
 
@@ -682,6 +597,12 @@ contract CHARLIE is ERC20, Ownable {
         );
         maxWallet = newMaxWalletNum * (10 ** 18);
         maxTransactionAmount = newTxnNum * (10 ** 18);
+        emit MaxTransactionAndWalletUpdated(
+            maxTransactionAmount,
+            newTxnNum * (10 ** 18),
+            maxWallet,
+            newMaxWalletNum * (10 ** 18)
+        );
     }
 
     function excludeFromMaxTransaction(
@@ -693,29 +614,41 @@ contract CHARLIE is ERC20, Ownable {
 
     function updateSellFees(
         uint256 _teamFee,
-        uint256 _liquidityFee
+        uint256 _liquidityFee,
+        uint256 _airdropFee
     ) external onlyOwner {
+        require(
+            _teamFee + _liquidityFee + _airdropFee <= 5,
+            "Must keep fees at 5% or less"
+        );
+
         sellTeamFee = _teamFee;
         sellLiquidityFee = _liquidityFee;
-        sellTotalFees = sellTeamFee + sellLiquidityFee;
+        sellAirdropFee = _airdropFee;
+        sellTotalFees = sellTeamFee + sellLiquidityFee + sellAirdropFee;
         previousFee = sellTotalFees;
-        require(sellTotalFees <= 5, "Must keep fees at 5% or less");
+        emit SellFeesUpdated(
+            sellTeamFee,
+            _teamFee,
+            sellLiquidityFee,
+            _liquidityFee,
+            sellAirdropFee,
+            _airdropFee
+        );
     }
 
     function setTeamWallet(address _teamWallet) external onlyOwner {
-        require(
-            _teamWallet != address(0),
-            "_communityAddress address cannot be 0"
-        );
+        require(_teamWallet != address(0), "Address cannot be 0");
+        require(_teamWallet != address(this), "Cannot be contract address");
         teamWallet = payable(_teamWallet);
+        emit TeamWalletUpdated(teamWallet, _teamWallet);
     }
 
     function setAirdropWallet(address _airdropWallet) external onlyOwner {
-        require(
-            _airdropWallet != address(0),
-            "_communityAddress address cannot be 0"
-        );
+        require(_airdropWallet != address(0), "Address cannot be 0");
+        require(_airdropWallet != address(this), "Cannot be contract address");
         airdropWallet = payable(_airdropWallet);
+        emit AirdropWalletUpdated(airdropWallet, _airdropWallet);
     }
 
     function excludeFromFees(address account, bool excluded) public onlyOwner {
@@ -826,14 +759,14 @@ contract CHARLIE is ERC20, Ownable {
         if (takeFee) {
             // on sell
             if (automatedMarketMakerPairs[to] && sellTotalFees > 0) {
-                fees = amount.mul(sellTotalFees).div(100);
+                fees = (amount * sellTotalFees) / 100;
                 tokensForLiquidity += (fees * sellLiquidityFee) / sellTotalFees;
                 tokensForTeam += (fees * sellTeamFee) / sellTotalFees;
                 tokensForAirdrop += (fees * sellAirdropFee) / sellTotalFees;
             }
             // on buy
             else if (automatedMarketMakerPairs[from] && buyTotalFees > 0) {
-                fees = amount.mul(buyTotalFees).div(100);
+                fees = (amount * buyTotalFees) / 100;
                 tokensForLiquidity += (fees * buyLiquidityFee) / buyTotalFees;
                 tokensForTeam += (fees * buyTeamFee) / buyTotalFees;
                 tokensForAirdrop += (fees * buyAirdropFee) / buyTotalFees;
@@ -898,21 +831,17 @@ contract CHARLIE is ERC20, Ownable {
         uint256 liquidityTokens = (contractBalance * tokensForLiquidity) /
             totalTokensToSwap /
             2;
-        uint256 amountToSwapForETH = contractBalance.sub(liquidityTokens);
+        uint256 amountToSwapForETH = contractBalance - liquidityTokens;
 
         uint256 initialETHBalance = address(this).balance;
 
         swapTokensForEth(amountToSwapForETH);
 
-        uint256 ethBalance = address(this).balance.sub(initialETHBalance);
+        uint256 ethBalance = address(this).balance - initialETHBalance;
 
-        uint256 ethForTeam = ethBalance.mul(tokensForTeam).div(
-            totalTokensToSwap
-        );
-
-        uint256 ethForAirdrop = ethBalance.mul(tokensForAirdrop).div(
-            totalTokensToSwap
-        );
+        uint256 ethForTeam = (ethBalance * tokensForTeam) / totalTokensToSwap;
+        uint256 ethForAirdrop = (ethBalance * tokensForAirdrop) /
+            totalTokensToSwap;
 
         uint256 ethForLiquidity = ethBalance - ethForTeam - ethForAirdrop;
 
