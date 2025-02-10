@@ -771,7 +771,7 @@ const MainPage = () => {
           <br />
         </div>
 
-        <div
+        {/* <div
           className="relative w-[83%] mx-auto bg-gradient border-0 [clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] mt-8 mb-1 h-[80px]"
           style={{
             textAlign: "center",
@@ -784,7 +784,30 @@ const MainPage = () => {
               {t("allTokensWillBeClaimable")}
             </span>
           </div>
-        </div>
+        </div> */}
+
+        {/* About Section */}
+        {/* <div className="flex justify-center gap-2 md:gap-4 py-6 mt-14">
+          <div className="relative h-60 w-60 ads  bg-gradient [clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] mt-6 md:mt-10 -rotate-[20deg]">
+            <div className="[clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] absolute inset-[1px] bg-[#1C1C1C]">
+              <img
+                src="game5.jpg"
+                alt=""
+                className="h-60 w-60 ads-img object-cover"
+              />
+            </div>
+          </div>
+          <div className="relative h-60 w-60 ads bg-gradient [clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)]  z-20">
+            <div className="[clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] absolute inset-[1px] bg-[#1C1C1C]">
+              <img src="game4.jpg" alt="" className="ads-img object-cover" />
+            </div>
+          </div>
+          <div className="relative h-60 w-60 ads bg-gradient [clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] mt-6 md:mt-10  rotate-[20deg]">
+            <div className="[clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] absolute inset-[1px] bg-[#1C1C1C]">
+              <img src="game1.jpg" alt="" className="ads-img object-cover" />
+            </div>
+          </div>
+        </div> */}
 
         <div
           className="relative total bg-gradient h-[380px] w-[83%] mx-auto [clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] mt-8 mb-1"
@@ -996,7 +1019,7 @@ const MainPage = () => {
                   <div className="absolute inset-[1px] bg-[#1C1C1C] [clip-path:polygon(0%_1em,_1em_0%,_100%_0%,_100%_calc(100%_-_1em),_calc(100%_-_1em)_100%,_0_100%)] flex flex-col justify-center px-1 md:px-4">
                     <div className="flex flex-col xl:flex-row items-center justify-between">
                       <a
-                        href="https://bscscan.com/token/0x6cbf13a8cdb39b13746906c32f3e1ecb089a1989"
+                        href="https://bscscan.com/token/0xb9c337151178cf0ec9a6b13a121c661065a80f36"
                         target="_blank"
                         rel="noopener noreferrer"
                         className=" text-white hover:text-[#989898] transition-all ease-in-out duration-300 uppercase text-xs"
@@ -1006,12 +1029,12 @@ const MainPage = () => {
                       <div className="flex items-center justify-between px-1 md:px-0 gap-0 xl:gap-1">
                         <div className="gradient-text font-normal text-[8px] md:text-xs">
                           <span>
-                            0x6cbf13a8cdb39b13746906c32f3e1ecb089a1989
+                            0xb9c337151178cf0ec9a6b13a121c661065a80f36
                           </span>
                         </div>
                         <CopyToClipboardButton
                           textToCopy={
-                            "0x6cbf13a8cdb39b13746906c32f3e1ecb089a1989"
+                            "0xb9c337151178cf0ec9a6b13a121c661065a80f36"
                           }
                         />
                       </div>
@@ -1619,30 +1642,7 @@ const MainPage = () => {
           </div>
         </div>
 
-        {/* About Section */}
-        <div className="flex justify-center gap-2 md:gap-4 py-6 mt-14">
-          <div className="relative h-60 w-60 ads  bg-gradient [clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] mt-6 md:mt-10 -rotate-[20deg]">
-            <div className="[clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] absolute inset-[1px] bg-[#1C1C1C]">
-              <img
-                src="game5.jpg"
-                alt=""
-                className="h-60 w-60 ads-img object-cover"
-              />
-            </div>
-          </div>
-          <div className="relative h-60 w-60 ads bg-gradient [clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)]  z-20">
-            <div className="[clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] absolute inset-[1px] bg-[#1C1C1C]">
-              <img src="game4.jpg" alt="" className="ads-img object-cover" />
-            </div>
-          </div>
-          <div className="relative h-60 w-60 ads bg-gradient [clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] mt-6 md:mt-10  rotate-[20deg]">
-            <div className="[clip-path:polygon(0%_0.9em,_0.9em_0%,_100%_0%,_100%_calc(100%_-_0.9em),_calc(100%_-_0.9em)_100%,_0_100%)] absolute inset-[1px] bg-[#1C1C1C]">
-              <img src="game1.jpg" alt="" className="ads-img object-cover" />
-            </div>
-          </div>
-        </div>
-
-        <div className="w-[83%] lg:w-[50%] mx-auto mt-8">
+        <div className="w-[83%] lg:w-[50%] mx-auto mt-14">
           <div className="relative clip w-full h-[50px] bg-gradient">
             <div className="absolute clip inset-[1px] bg-[#1C1C1C] flex items-center justify-center px-4 md:px-0">
               <span className="gradient-text font-semibold text-sm md:text-base">
